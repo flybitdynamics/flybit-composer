@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07090e">
+<title>Drone show review</title>
+<link rel="stylesheet" href="/r-static/review.css">
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="/r-static/flybit-logo-light.png" alt="Flybit Dynamics">
+  <div class="title">
+    <h1 id="name">Drone show</h1>
+    <div id="sub" class="sub"></div>
+  </div>
+  <div id="status" class="pill" hidden></div>
+</header>
+
+<main>
+  <section class="viewer">
+    <div id="stage" class="stage">
+      <div id="loading" class="loading"><div class="spinner"></div><div id="loadingText">Loading the show…</div></div>
+      <button id="bigPlay" class="big-play" hidden aria-label="Play the show"><span></span></button>
+      <div id="caption" class="caption" hidden></div>
+    </div>
+    <div class="controls">
+      <button id="play" class="btn icon" aria-label="Play or pause">&#9654;</button>
+      <div class="scrub">
+        <div id="marks" class="marks"></div>
+        <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Position in the show">
+      </div>
+      <span id="time" class="time">0:00 / 0:00</span>
+      <select id="cam" aria-label="Camera">
+        <option value="venue" hidden>At the venue</option>
+        <option value="audience">Audience</option>
+        <option value="wide">Wide shot</option>
+        <option value="top">From above</option>
+        <option value="cinematic">Cinematic</option>
+        <option value="free" hidden>Free camera</option>
+      </select>
+      <button id="full" class="btn" title="Full screen">Full screen</button>
+    </div>
+    <div id="envBar" class="env-bar" hidden>
+      <div class="env-title">Environment</div>
+      <div id="envs" class="envs"></div>
+    </div>
+    <div id="site" class="site-line" hidden></div>
+    <div id="parts" class="parts"></div>
+    <div id="note" class="studio-note" hidden></div>
+  </section>
+
+  <aside class="side">
+    <div id="banner" class="banner" hidden></div>
+    <div class="decide">
+      <button id="approve" class="btn approve">Approve this show</button>
+      <button id="changes" class="btn">Request changes</button>
+    </div>
+    <form id="decideForm" class="decide-form" hidden>
+      <div id="decideTitle" class="form-title"></div>
+      <input id="decideName" type="text" maxlength="60" placeholder="Your name" autocomplete="name" required>
+      <textarea id="decideText" maxlength="1500" rows="3" placeholder="Anything to add? (optional)"></textarea>
+      <div class="row"><button type="button" id="decideCancel" class="btn">Cancel</button><button id="decideOk" class="btn approve">Confirm</button></div>
+    </form>
+
+    <h2>Comments <span id="count" class="count"></span></h2>
+    <div id="thread" class="thread"></div>
+    <form id="commentForm" class="comment-form">
+      <input id="who" type="text" maxlength="60" placeholder="Your name" autocomplete="name">
+      <textarea id="text" maxlength="1500" rows="3" placeholder="Write a comment about the show…" required></textarea>
+      <div class="row">
+        <label class="at"><input id="atTime" type="checkbox" checked> <span id="atLabel">at 0:00 of the show</span></label>
+        <button class="btn primary">Send</button>
+      </div>
+    </form>
+  </aside>
+</main>
+
+<footer>
+  <span>Prepared with Flybit Composer by <b>Flybit Dynamics Pvt Ltd</b></span>
+  <span><a href="mailto:flybitdynamics@gmail.com">flybitdynamics@gmail.com</a> · <a href="tel:+919227428262">+91 92274 28262</a></span>
+</footer>
+<div id="toast" class="toast" hidden></div>
+
+<script src="/r-static/skyview.js"></script>
+<script src="/r-static/environments.js"></script>
+<script src="/r-static/review.js"></script>
+</body>
+</html>

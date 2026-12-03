@@ -1,0 +1,50 @@
+{
+ "source": "Sara Abhinav Wedding",
+ "fps": 24,
+ "drone_count": 100,
+ "grid_rows": 10,
+ "grid_columns": 10,
+ "grid_spacing": 1.0,
+ "takeoff_altitude": 6.0,
+ "takeoff_layers": [
+  6.0,
+  11.0,
+  16.0,
+  21.0
+ ],
+ "max_velocity_xy": 10.0,
+ "max_velocity_z": 2.0,
+ "max_acceleration": 4.0,
+ "min_distance": 2.0,
+ "max_altitude": 150.0,
+ "min_nav_altitude": 2.5,
+ "drone_radius": 0.5,
+ "light_effects": 65,
+ "shapes": [
+  "100/ganesh",
+  "100/shape",
+  "100/sa-logo",
+  "100/abhiraa",
+  "100/bride-groom",
+  "100/heart-arrow",
+  "100/swan",
+  "100/kalash",
+  "100/love",
+  "100/i-love-you",
+  "100/couple",
+  "100/hand-heart",
+  "100/rings",
+  "100/bird",
+  "100/hands"
+ ],
+ "animated_shapes": [
+  "100/ganesh",
+  "100/bride-groom",
+  "100/swan",
+  "100/couple",
+  "100/hand-heart",
+  "100/rings",
+  "100/bird",
+  "100/hands"
+ ]
+}

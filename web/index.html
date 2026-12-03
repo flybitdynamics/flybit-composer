@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flybit Composer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo"></span><b>Flybit</b> Composer</div>
+  <input id="showName" class="show-name" placeholder="Show name" spellcheck="false">
+  <button id="btnFleet" class="btn ghost fleet" title="Drone count and launch pad of this show. Click to start a new show with another fleet."></button>
+  <div class="spacer"></div>
+  <div id="summary" class="summary"></div>
+  <button id="btnReview" class="btn ghost" title="Send the exported show to your client: they watch it, comment and approve">Client review</button>
+  <button id="btnUndo" class="btn ghost icon" disabled title="Undo (Ctrl+Z)">&#8630;</button>
+  <button id="btnRedo" class="btn ghost icon" disabled title="Redo (Ctrl+Y)">&#8631;</button>
+  <button id="btnNew" class="btn ghost" title="Start a new show: choose the number of drones and the launch pad">New</button>
+  <button id="btnOpen" class="btn ghost" title="Open a saved composer project">Open</button>
+  <button id="btnSave" class="btn ghost" title="Save this project as a file">Save</button>
+  <button id="btnExport" class="btn primary">Export show</button>
+  <input id="fileOpen" type="file" accept=".json" hidden>
+</header>
+
+<main class="workspace">
+  <aside class="panel library">
+    <div class="panel-head">
+      <h2 id="libTitle">Shapes</h2>
+    </div>
+    <div class="lib-actions">
+      <button id="btnCreate" class="btn tiny" title="Turn an SVG, an image, text or a drawing into a shape for this fleet">+ Create shape</button>
+      <button id="btnScreen" class="btn tiny accent" title="A screen in the sky: the fleet in rows and columns, every drone a pixel, playing your image or video">Sky screen</button>
+      <button id="btnModel" class="btn tiny accent" title="Turn an animated 3D model (a dancer, an animal, a turning logo) into a drone animation that is safe to fly">3D model</button>
+      <button id="btnImport" class="btn tiny" title="Add every formation of a Skybrush .blend to the library">Import .blend</button>
+    </div>
+    <input id="shapeSearch" class="search" placeholder="Search shapes" spellcheck="false">
+    <div id="shapeSources" class="chips"></div>
+    <div id="shapeGrid" class="shape-grid"></div>
+  </aside>
+
+  <section class="stage-wrap">
+    <div class="stage-head">
+      <div id="stageTitle" class="stage-title">Pick a shape to start</div>
+      <div class="stage-tools">
+        <span class="seg" title="Orbit turns the view. Box and Lasso pick drones of the shape: drag over them (Shift adds, Alt removes), or click one.">
+          <button id="toolOrbit" class="btn tiny active">Orbit</button><button id="toolRect" class="btn tiny">Box</button><button id="toolLasso" class="btn tiny">Lasso</button>
+        </span>
+        <button id="btnPlay" class="btn tiny">Pause</button>
+        <button id="btnView" class="btn tiny" title="Reset the camera to the audience view">Front view</button>
+        <button id="btnFlight" class="btn tiny" hidden>Flight preview</button>
+      </div>
+    </div>
+    <canvas id="stage"></canvas>
+    <div id="scrub" class="scrub" hidden>
+      <input id="scrubRange" type="range" min="0" max="1000" value="0">
+      <span id="scrubTime">0:00</span>
+      <select id="flightCam" title="Where the camera stands. Drag the stage to look around, scroll to zoom, double-click to come back. Keys 1 to 4, 5 for the venue, 6 to fly freely. Click a drone and press Z to look at it closely.">
+        <option value="venue" hidden>At the venue</option>
+        <option value="audience">Audience</option>
+        <option value="wide">Wide shot</option>
+        <option value="top">From above</option>
+        <option value="cinematic">Cinematic</option>
+        <option value="fly">Fly freely</option>
+        <option value="free" hidden>Free camera</option>
+      </select>
+      <button id="btnDrones" class="btn tiny" title="On: a drone near the camera is shown as the aircraft it is, with its lamp underneath. Off: every drone is a point of light.">Drones: on</button>
+      <select id="flightQuality" title="Picture quality of the flight preview. Auto chooses by your graphics card and steps down if the picture gets slow.">
+        <option value="auto">Quality: auto</option>
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+        <option value="ultra">Very high</option>
+      </select>
+      <button id="btnPresent" class="btn tiny" title="Show the flight on the whole screen for your client (F)">Full screen</button>
+      <button id="btnRecord" class="btn tiny" title="Record the flight preview, with the music, as a video file for your client">Record video</button>
+      <button id="btnExitFlight" class="btn tiny">Back to scene</button>
+    </div>
+    <div class="fly-hint" id="flyHint" hidden>W A S D move · E up · Q down · Shift faster · drag to look · wheel forward and back</div>
+    <div class="stage-hint" id="stageHint">Drag to orbit. Lights preview only: the exact Python effect that goes into the show. All drone movement is planned by Skybrush in Blender.</div>
+  </section>
+
+  <aside class="panel inspector">
+    <div class="tabs">
+      <button class="tab active" data-tab="scene">Selection</button>
+      <button class="tab" data-tab="show">Show settings</button>
+    </div>
+    <div id="tab-scene" class="tab-body"></div>
+    <div id="tab-show" class="tab-body" hidden></div>
+  </aside>
+</main>
+
+<footer class="timeline-wrap">
+  <div class="timeline-head">
+    <h2>Timeline</h2>
+    <span class="muted" id="timelineHint">Click a shape to add it. Drag blocks to reorder. Takeoff, transitions, return and landing are flown by Skybrush; click them to set their lights.</span>
+  </div>
+  <div id="timeline" class="timeline"></div>
+  <div id="audioPanel" class="audio-panel">
+    <div id="audioBar" class="audio-bar"></div>
+    <div class="audio-body">
+      <div id="audioHeads" class="audio-heads"></div>
+      <canvas id="audioCanvas" class="audio-canvas" tabindex="0"></canvas>
+    </div>
+    <input id="musicFile" type="file" accept=".mp3,.wav,.ogg,.m4a,.flac,.aac" multiple hidden>
+  </div>
+</footer>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-card" id="modalCard"></div>
+</div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="skyview.js"></script>
+<script src="environments.js"></script>
+<script src="studio.js"></script>
+<script src="studio2.js"></script>
+<script src="studio3.js"></script>
+<script src="studio4.js"></script>
+<script src="studio5.js"></script>
+<script src="studio6.js"></script>
+<script src="studio7.js"></script>
+<script src="studio8.js"></script>
+<script src="studio9.js"></script>
+<script src="studio10.js"></script>
+<script src="rehearse.js"></script>
+<script src="studio11.js"></script>
+<script src="studio12.js"></script>
+<script src="app.js"></script>
+<script src="about.js"></script>
+</body>
+</html>

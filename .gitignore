@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Machine-specific settings
+config.json
+
+# Generated show exports (large, rebuilt on demand)
+exports/
+
+# Client review links (folder names are access tokens)
+shares/
+
+# Third-party music tracks
+library/music/*.mp3
